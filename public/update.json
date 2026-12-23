@@ -1,0 +1,5 @@
+{
+  "version": "1.3.4",
+  "notes": "New button in Settings > LiteDoge peers: Load from explorer. It reads the peer list from the explorer's Network page (/ext/getnetworkpeers/internal) and adds any new peers to the saved list, so the list can be refreshed without a new app version. Existing peers stay in place and the explorer's temporary socket ports are not copied.",
+  "url": ""
+}

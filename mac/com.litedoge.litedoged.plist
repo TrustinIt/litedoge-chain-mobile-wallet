@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.litedoge.litedoged</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__LITEDOGED__</string>
+		<string>-conf=__CONF__</string>
+		<string>-datadir=__DATADIR__</string>
+		<string>-printtoconsole=0</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>LowPriorityIO</key>
+	<true/>
+	<key>Nice</key>
+	<integer>5</integer>
+	<key>WorkingDirectory</key>
+	<string>__DATADIR__</string>
+	<key>StandardOutPath</key>
+	<string>__DATADIR__/launchd.out.log</string>
+	<key>StandardErrorPath</key>
+	<string>__DATADIR__/launchd.err.log</string>
+</dict>
+</plist>

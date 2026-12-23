@@ -1,0 +1,30 @@
+# LiteDoge Core (litedoged 3.6.1.10) settings for the Mac full node.
+#
+# Copy this file to:
+#   ~/Library/Application Support/LiteDoge/litedoge.conf
+# then change rpcuser and rpcpassword. mac/install-litedoge-mac.sh does this for you
+# and makes a random password.
+#
+# The LiteDoge-Qt wallet app and litedoged must use the same data folder
+# (~/Library/Application Support/LiteDoge) so they share one wallet.dat and one block chain.
+
+# Accept JSON-RPC commands from the wallet service on this Mac only.
+server=1
+rpcuser=litedoge
+rpcpassword=change-me-to-a-long-random-password
+rpcallowip=127.0.0.1
+rpcport=17015
+
+# Peer-to-peer network (the default LiteDoge port).
+listen=1
+port=17014
+
+# Keep a full transaction index. The wallet service and block explorers use it
+# to find any transaction quickly.
+txindex=1
+
+# Keep one log file from growing forever.
+shrinkdebugfile=1
+
+# Do not run as a background daemon here. launchd starts litedoged and keeps it alive.
+daemon=0

@@ -1,0 +1,45 @@
+name: iOS build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-simulator:
+    name: Build iPhone app (Simulator)
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Build the iPhone app for the Simulator
+        run: bash scripts/build-ios.sh
+
+      - name: Lint macOS helper files
+        run: |
+          bash -n mac/install-litedoge-mac.sh
+          bash -n mac/run-wallet-service.command
+          bash -n scripts/build-ios.sh
+          plutil -lint mac/com.litedoge.litedoged.plist
+          plutil -lint ios/LiteDogeWallet/Info.plist

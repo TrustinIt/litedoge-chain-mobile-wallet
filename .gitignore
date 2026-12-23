@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.data/
+.tmp/
+.toolchain/
+.research/
+.preview/
+.server.log
+.server.pid
+android/build/
+android/assets/
+*.keystore
+LiteDogePocket-release.apk
+.cache/
